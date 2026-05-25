@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanaka ❤️ Madhusha Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  background: radial-gradient(circle, #ffe6f0, #ffffff);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Hearts animation */
+.heart {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: #ff4d6d;
+  transform: rotate(45deg);
+  animation: float 7s linear infinite;
+  opacity: 0.6;
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #ff4d6d;
+  border-radius: 50%;
+}
+
+.heart:before { top: -6px; }
+.heart:after { left: -6px; }
+
+@keyframes float {
+  0% {transform: translateY(100vh) rotate(45deg); opacity: 0;}
+  50% {opacity: 0.7;}
+  100% {transform: translateY(-10vh) rotate(45deg); opacity: 0;}
+}
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.9);
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Title */
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 50px;
+  color: #d63384;
+}
+
+h2 {
+  color: #333;
+}
+
+/* Details */
+.details {
+  margin: 20px 0;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* Input */
+input {
+  padding: 12px;
+  width: 80%;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+
+/* Buttons */
+button {
+  padding: 12px 18px;
+  margin: 5px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.coming {
+  background: #28a745;
+  color: white;
+}
+
+.notcoming {
+  background: #dc3545;
+  color: white;
+}
+
+/* Countdown */
+#countdown {
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+/* Status */
+#status {
+  margin-top: 15px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Wedding Invitation</h1>
+  <h2>Shanaka ❤️ Madhusha</h2>
+
+  <div class="details">
+    💍 Wedding Date: 16 July 2026<br>
+    🕕 Time: 18:00<br>
+    📍 Venue: Madu River Reach, Balapitiya, Sri Lanka
+  </div>
+
+  <div id="countdown"></div>
+
+  <input type="text" id="name" placeholder="Enter your name">
+
+  <br>
+
+  <button class="coming" onclick="rsvp('coming')">Coming ❤️</button>
+  <button class="notcoming" onclick="rsvp('not')">Not Coming 💔</button>
+
+  <p id="status"></p>
+</div>
+
+<script>
+// Hearts
+for (let i = 0; i < 25; i++) {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (4 + Math.random() * 5) + "s";
+  document.body.appendChild(h);
+}
+
+// Countdown
+const weddingDate = new Date("July 16, 2026 18:00:00").getTime();
+
+setInterval(() => {
+  let now = new Date().getTime();
+  let diff = weddingDate - now;
+
+  let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+  document.getElementById("countdown").innerHTML =
+    `⏳ ${days} days ${hours} hours left`;
+}, 1000);
+
+// RSVP function
+function rsvp(type){
+  const phone = "358404837213";
+  const name = document.getElementById("name").value.trim();
+  const statusBox = document.getElementById("status");
+
+  if(!name){
+    alert("Please enter your name");
+    return;
+  }
+
+  let msg = "";
+
+  if(type === "coming"){
+    msg = `${name} is COMING to the wedding 💍❤️`;
+    statusBox.innerText = "See you at the wedding ❤️";
+    statusBox.style.color = "green";
+  } else {
+    msg = `${name} is NOT coming to the wedding 💔`;
+    statusBox.innerText = "You will be missed 💔";
+    statusBox.style.color = "red";
+  }
+
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+</script>
+
+</body>
+</html>
